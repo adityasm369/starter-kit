@@ -76,6 +76,7 @@ Create this at S0. Fill it as stages complete.
 ```
 [project]/
   README.md                      from kit/04-project-README-template.md
+  CLAUDE.md                      from kit/06-project-CLAUDE-template.md
   .claude/agents/                one file per agent
   docs/
     00-feasibility/              the study or a link to it
@@ -98,8 +99,8 @@ Each stage lists its outputs. The gate pack is the evidence that the outputs exi
 ### S0. Kickoff and setup → Gate G0
 
 - Complexity rating (Low, Medium, High, Critical) with the rubric from meta prompt 1, and the model plan per agent with a token estimate per stage.
-- The project folder, README from the template, agent files.
-- The tracker sheet built from `05-tracker-schema.md`, with the Rules tab filled in and gate rows G0 to G9 in the Backlog.
+- The project folder, README from the template, agent files, and `CLAUDE.md` at the project root from `06-project-CLAUDE-template.md`.
+- The tracker: `05-tracker-template.xlsx` saved as a Google Sheet, time zone set and Rules placeholders filled in. It already holds gate rows G0 to G9; `05-tracker-schema.md` explains every column.
 - The live dashboard from `03-dashboard-template/SETUP.md`, opened once to confirm it loads.
 
 ### S1. Requirements → Gate G1

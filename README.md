@@ -10,13 +10,16 @@ A reusable starting point for new projects, built from the Personal TODO Tracker
 | `02-ai-agile-delivery-meta-prompt.md` | Building it: requirements, roadmap, design, decomposition into stories and tasks with dependencies, sprints, validation, deployment, subscription and launch offers. 10 gates. |
 | `03-dashboard-template/` | The live dashboard: `index.html`, `prepare_dashboard.py`, and `SETUP.md`. |
 | `04-project-README-template.md` | The README every project starts with: status, links, scope, gates, team, structure, artifacts. |
+| `05-tracker-template.xlsx` | The tracker itself. Save it as a Google Sheet to start a project: tabs, gate rows, dropdowns, colour rules and formulas included. |
 | `05-tracker-schema.md` | The tracker sheet: every tab, column, allowed value, formula and rule. The prompts and dashboard both depend on it. |
+| `06-project-CLAUDE-template.md` | The project's `CLAUDE.md`: rules, links and current state that Claude Code loads in every session, so the rules survive past the first chat. |
+| `tools/build_tracker_template.py` | Rebuilds the tracker template from the schema. Standard-library Python only. |
 
 ## Start a new project
 
 1. **Study.** Open a new Claude session. Paste `01-feasibility-gtm-meta-prompt.md` with your idea filled in. Approve or send back each of its 4 gates. Stop here if the verdict is No-go. That is the kit working, not failing.
 2. **Folder.** Create the project folder and open Claude Code in it.
-3. **Deliver.** Paste `02-ai-agile-delivery-meta-prompt.md` with the study link and the kit path filled in. Its first stage builds the README, tracker, dashboard and agent files for you, then stops at Gate G0.
+3. **Deliver.** Paste `02-ai-agile-delivery-meta-prompt.md` with the study link and the kit path filled in. Its first stage builds the README, CLAUDE.md, tracker, dashboard and agent files for you, then stops at Gate G0.
 4. **Approve as you go.** At each gate, answer Approved, Approved with comments, Changes requested or Rejected. Your comments are logged in the tracker's Approvals tab and shown on the dashboard.
 5. **Watch the dashboard,** not the chat. It reads the tracker live.
 
@@ -75,3 +78,7 @@ Every gate pack reports tokens used against the estimate, and the Approvals tab 
 
 - The kit is a starting point. If a rule slows a small project down for no gain, cut it in that project's README and say why.
 - When you improve a prompt during a project, copy the change back into the kit so the next project starts from the better version.
+
+## Licence
+
+MIT. See `LICENSE`.

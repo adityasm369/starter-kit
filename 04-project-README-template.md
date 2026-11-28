@@ -82,6 +82,7 @@ Every item is checked by an agent other than its owner, against machine-produced
 ```
 [project]/
   README.md                  this file
+  CLAUDE.md                  rules, links and current state that Claude Code loads every session
   .claude/agents/            agent definitions with fixed model and effort
   docs/
     00-feasibility/          feasibility and go-to-market study

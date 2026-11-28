@@ -4,7 +4,7 @@ The tracker is one spreadsheet per project. It is the single source of truth for
 
 **Where it lives.** Use a Google Sheet so agents and the dashboard read and write it live. Set its time zone to the owner's zone (default `Asia/Kolkata`). The owner gets an Excel copy any time with File > Download > Microsoft Excel (.xlsx). If no Google connector is available, keep `tracker/tracker.xlsx` in the project folder and accept that the dashboard is then refreshed by hand, not live.
 
-**Fastest start.** Make a copy of an earlier project's tracker, delete the data rows in Backlog, Defects, Approvals, Roadmap and Burndown, and keep the header rows, formulas, validation and formatting. Otherwise build it from this file.
+**Fastest start.** Upload `05-tracker-template.xlsx` to Google Drive, open it with Google Sheets and choose File > Save as Google Sheets. Then set the time zone (File > Settings) and fill in the Rules tab placeholders. The template already has every tab, the gate rows G0 to G9, dropdowns, the retry limit, colour rules and formulas. Its formulas work in both Excel and Google Sheets, and stay blank until a row's key cell is filled. After changing this file, rebuild the template with `python3 tools/build_tracker_template.py`.
 
 ## Tabs
 
@@ -84,9 +84,9 @@ One row per gate decision. The dashboard shows the newest rows in its Decisions 
 | B | Phase | Phase name |
 | C | Start | `YYYY-MM-DD` |
 | D | End | `YYYY-MM-DD` |
-| E | Committed points | `=SUMIFS(Backlog!$L:$L,Backlog!$J:$J,$A2)` |
-| F | Done points | `=SUMIFS(Backlog!$L:$L,Backlog!$J:$J,$A2,Backlog!$M:$M,"Done")` |
-| G | Remaining points | `=E2-F2` |
+| E | Committed points | `=IF($A2="","",SUMIFS(Backlog!$L:$L,Backlog!$J:$J,$A2))` |
+| F | Done points | `=IF($A2="","",SUMIFS(Backlog!$L:$L,Backlog!$J:$J,$A2,Backlog!$M:$M,"Done"))` |
+| G | Remaining points | `=IF($A2="","",E2-F2)` |
 | H | Goal | One sentence |
 
 ### Burndown
@@ -97,12 +97,12 @@ One row per calendar day of each sprint. Only A and B are typed.
 |---|---|---|
 | A | Date | A date in the sprint |
 | B | Sprint | Sprint ID |
-| C | Ideal remaining | `=ROUND(VLOOKUP($B2,Sprints!$A:$E,5,FALSE)*(VLOOKUP($B2,Sprints!$A:$D,4,FALSE)-$A2)/(VLOOKUP($B2,Sprints!$A:$D,4,FALSE)-VLOOKUP($B2,Sprints!$A:$C,3,FALSE)),1)` |
-| D | Actual remaining | `=IF($A2>TODAY(),"",VLOOKUP($B2,Sprints!$A:$E,5,FALSE)-SUMIFS(Backlog!$L:$L,Backlog!$J:$J,$B2,Backlog!$M:$M,"Done",Backlog!$R:$R,"<="&$A2))` |
+| C | Ideal remaining | `=IF($A2="","",ROUND(VLOOKUP($B2,Sprints!$A:$E,5,FALSE)*(VLOOKUP($B2,Sprints!$A:$D,4,FALSE)-$A2)/(VLOOKUP($B2,Sprints!$A:$D,4,FALSE)-VLOOKUP($B2,Sprints!$A:$C,3,FALSE)),1))` |
+| D | Actual remaining | `=IF($A2="","",IF($A2>TODAY(),"",VLOOKUP($B2,Sprints!$A:$E,5,FALSE)-SUMIFS(Backlog!$L:$L,Backlog!$J:$J,$B2,Backlog!$M:$M,"Done",Backlog!$R:$R,"<="&$A2)))` |
 
 ### Roadmap
 
-One row per milestone, in order. A to I are typed; J to N are formulas over the Backlog (rows 2 to 300 shown).
+One row per milestone, in order. A to I are typed; J to N are formulas over Backlog rows 2 to 500.
 
 | Col | Name | Content |
 |---|---|---|
@@ -115,11 +115,11 @@ One row per milestone, in order. A to I are typed; J to N are formulas over the 
 | G | End | `YYYY-MM-DD` |
 | H | Backlog items | Comma-separated Backlog IDs |
 | I | Done when | Yes/no condition |
-| J | Items done | `=SUMPRODUCT(ISNUMBER(MATCH(Backlog!$A$2:$A$300,TRIM(SPLIT(H2,",")),0))*(Backlog!$M$2:$M$300="Done"))` |
-| K | Items total | `=COUNTA(SPLIT(H2,","))` |
-| L | Progress | `=IF(K2=0,0,J2/K2)` formatted as percent |
-| M | Status | `=IF(J2=K2,"Done",IF(SUMPRODUCT(ISNUMBER(MATCH(Backlog!$A$2:$A$300,TRIM(SPLIT(H2,",")),0))*(Backlog!$M$2:$M$300<>"To Do"))>0,"In progress","Not started"))` |
-| N | On track? | `=IF(M2="Done","Done",IF(TODAY()>G2,"Late",IF(TODAY()<F2,"Upcoming",IF(M2="Not started","Start now","On track"))))` |
+| J | Items done | `=IF($H2="","",SUMPRODUCT(ISNUMBER(SEARCH(","&Backlog!$A$2:$A$500&",",","&SUBSTITUTE($H2," ","")&","))*(Backlog!$A$2:$A$500<>"")*(Backlog!$M$2:$M$500="Done")))` |
+| K | Items total | `=IF($H2="","",LEN(SUBSTITUTE($H2," ",""))-LEN(SUBSTITUTE(SUBSTITUTE($H2," ",""),",",""))+1)` |
+| L | Progress | `=IF($H2="","",IF(K2=0,0,J2/K2))` formatted as percent |
+| M | Status | `=IF($H2="","",IF(J2=K2,"Done",IF(SUMPRODUCT(ISNUMBER(SEARCH(","&Backlog!$A$2:$A$500&",",","&SUBSTITUTE($H2," ","")&","))*(Backlog!$A$2:$A$500<>"")*(Backlog!$M$2:$M$500<>"To Do"))>0,"In progress","Not started")))` |
+| N | On track? | `=IF($H2="","",IF(M2="Done","Done",IF(TODAY()>G2,"Late",IF(TODAY()<F2,"Upcoming",IF(M2="Not started","Start now","On track")))))` |
 
 Conditional formatting on N: Late red and bold, Start now amber and bold, Done green, On track blue.
 

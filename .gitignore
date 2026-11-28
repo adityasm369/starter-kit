@@ -1,3 +1,5 @@
 dashboard-out/
 __pycache__/
 .DS_Store
+*.gsheet
+*.gdoc
