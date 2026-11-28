@@ -13,7 +13,18 @@ A reusable starting point for new projects, built from the Personal TODO Tracker
 | `05-tracker-template.xlsx` | The tracker itself. Save it as a Google Sheet to start a project: tabs, gate rows, dropdowns, colour rules and formulas included. |
 | `05-tracker-schema.md` | The tracker sheet: every tab, column, allowed value, formula and rule. The prompts and dashboard both depend on it. |
 | `06-project-CLAUDE-template.md` | The project's `CLAUDE.md`: rules, links and current state that Claude Code loads in every session, so the rules survive past the first chat. |
+| `SKILL.md`, `tools/install-skill.sh` | The skill entry point, and the script that installs it globally for Claude Code, Codex, Gemini CLI and Antigravity. |
 | `tools/build_tracker_template.py` | Rebuilds the tracker template from the schema. Standard-library Python only. |
+
+## Install as a global skill
+
+The kit is also an agent skill (`SKILL.md`), so Claude Code, Codex, Gemini CLI and Antigravity can all use it in any project. Install or update it with:
+
+```bash
+tools/install-skill.sh
+```
+
+It keeps one shared copy in `~/.agents/skills/project-starter-kit`, which Codex and Gemini CLI read, and links it into `~/.claude/skills` for Claude Code and `~/.gemini/config/skills` for Antigravity. After that, ask any of them to "start a new project from my starter kit" or "run a feasibility study on this idea".
 
 ## Start a new project
 
