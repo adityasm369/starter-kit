@@ -26,9 +26,21 @@ tools/install-skill.sh
 
 It keeps one shared copy in `~/.agents/skills/project-starter-kit`, which Codex and Gemini CLI read, and links it into `~/.claude/skills` for Claude Code and `~/.gemini/config/skills` for Antigravity. After that, ask any of them to "start a new project from my starter kit" or "run a feasibility study on this idea".
 
+## Requirements
+
+The kit questions every idea hard before it plans anything, using Matt Pocock's grilling skills ([mattpocock/skills](https://github.com/mattpocock/skills), MIT). Install them once. In Claude Code:
+
+```bash
+claude plugin install mattpocock-skills@claude-plugins-official
+```
+
+For Codex, Gemini CLI and other agents, run `npx skills@latest add mattpocock/skills` and pick `grill-me` and `grilling`, plus `grill-with-docs` for design work.
+
+Agents invoke the `grilling` skill, because `/grill-me` can only be typed by a person. You can start the same interview yourself at any time by typing `/grill-me`.
+
 ## Start a new project
 
-1. **Study.** Open a new Claude session. Paste `01-feasibility-gtm-meta-prompt.md` with your idea filled in. Approve or send back each of its 4 gates. Stop here if the verdict is No-go. That is the kit working, not failing.
+1. **Study.** Open a new Claude session. Paste `01-feasibility-gtm-meta-prompt.md` with your idea filled in. It opens by grilling you about the idea, one round of numbered questions at a time, until nothing is left open. Approve or send back each of its 4 gates. Stop here if the verdict is No-go. That is the kit working, not failing.
 2. **Folder.** Create the project folder and open Claude Code in it.
 3. **Deliver.** Paste `02-ai-agile-delivery-meta-prompt.md` with the study link and the kit path filled in. Its first stage builds the README, CLAUDE.md, tracker, dashboard and agent files for you, then stops at Gate G0.
 4. **Approve as you go.** At each gate, answer Approved, Approved with comments, Changes requested or Rejected. Your comments are logged in the tracker's Approvals tab and shown on the dashboard.

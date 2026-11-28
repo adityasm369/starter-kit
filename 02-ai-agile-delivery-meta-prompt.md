@@ -105,6 +105,7 @@ Each stage lists its outputs. The gate pack is the evidence that the outputs exi
 
 ### S1. Requirements → Gate G1
 
+- A grilling session on the idea and the feasibility study with the `grilling` skill (see Requirements in the kit README), before any requirement is written. Every settled decision goes into requirements.md; anything still open becomes an assumption with an owner.
 - Vision, personas and jobs to be done.
 - Functional requirements with MoSCoW priority, and non-functional requirements (performance, privacy, accessibility, cost ceilings).
 - Out-of-scope list, assumptions, and a contradiction check against the feasibility study.
@@ -116,6 +117,7 @@ Each stage lists its outputs. The gate pack is the evidence that the outputs exi
 
 ### S3. Design → Gate G3
 
+- A grilling session on the design before ADRs are written. Use `grill-with-docs` where it is installed: it also keeps a glossary and records hard decisions as ADRs.
 - Architecture (context and container views), with ADRs for each major choice. The language follows the owner's preference; state the reason in one line per ADR.
 - Data model, plus UML: use cases, class or domain model, the main state machine, and one activity or sequence diagram for the riskiest flow.
 - UI wireframes or mockups for the main screens.

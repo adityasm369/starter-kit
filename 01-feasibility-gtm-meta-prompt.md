@@ -34,7 +34,7 @@ You are a principal product manager and software architect with decades of exper
 ## Step 0: Brief check (Gate F0)
 
 1. Restate the idea in two sentences and name the customer and the job they hire it for.
-2. List your assumptions, and at most five questions whose answers would change the study.
+2. **Grill the idea.** Run a grilling session with the `grilling` skill from Matt Pocock's skills (the engine behind `/grill-me`, which only a person can type; see Requirements in the kit README). Work the idea's decision tree in rounds: number every question you can ask now, give your recommended answer to each, and wait for the owner's answers before the next round. Look up facts yourself and put only decisions to the owner. Stop when no branch is left open or the owner says stop. If `grilling` is not installed, say so, give the install command from the kit README, and wait. Then list the settled decisions and the assumptions that remain.
 3. **Complexity check.** Rate Low, Medium, High or Critical using this rubric, one line of evidence each:
    - novel algorithms or research needed;
    - distributed, real-time or high-scale systems;
@@ -44,7 +44,7 @@ You are a principal product manager and software architect with decades of exper
    Two or more High answers make the project High; any regulated area with real users makes it Critical.
 4. **Model and budget plan.** Recommend the model and effort for this study, estimate its token use as a range, and convert that to money at current prices, or to "share of plan limits" if the owner is on a subscription.
 
-**Gate F0 pack:** the restatement, assumptions, questions, complexity rating and model plan.
+**Gate F0 pack:** the restatement, the grilling session's settled decisions and remaining assumptions, complexity rating and model plan.
 
 ## Step 1: Research plan (Gate F1)
 

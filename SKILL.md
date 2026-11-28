@@ -24,10 +24,17 @@ The kit's files sit next to this one. Read only the file the current step needs.
 | Write the project's agent instructions file | `06-project-CLAUDE-template.md` |
 | Model choice, token costs, how the rules fit | `README.md` |
 
+## Requirements
+
+- **Matt Pocock's grilling skills:** `grill-me` and `grilling` from https://github.com/mattpocock/skills (MIT). The kit uses them to question an idea, its requirements and its design before the gates that depend on them. `/grill-me` can only be typed by a person, so the agent invokes the `grilling` skill it hands off to. `grill-with-docs` is optional, for design work.
+  - Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`
+  - Codex, Gemini CLI and other agents: `npx skills@latest add mattpocock/skills`, then pick `grill-me` and `grilling`.
+- **Check before step 2.** If the `grilling` skill is not available, tell the user it is required, show the install command for their tool, and wait. Continue without it only if the user says so, using the same method by hand: rounds of numbered questions, each with your recommended answer, until nothing is left open.
+
 ## How to run it
 
 1. **Find the step.** If the user has only an idea, start with the feasibility prompt. Go to delivery only after its verdict is Go or Go with changes and the user agrees.
-2. **Fill the inputs.** Each prompt opens with `[BRACKET]` inputs. Ask the user for the ones you can't fill from the conversation, at most five questions at once. Use `unknown` rather than guessing.
+2. **Grill, then fill the inputs.** Invoke the `grilling` skill on the idea, or on the requirements and design once delivery starts. Its rounds of numbered questions, each with a recommended answer, replace a fixed question list. Fill each `[BRACKET]` input from the settled answers, and use `unknown` for anything still open rather than guessing.
 3. **Follow the prompt as your instructions.** Treat its Role, Rules, Stages and Gates as binding for the rest of the session.
 4. **Stop at every gate.** Send the gate pack and wait for Approved, Approved with comments, Changes requested or Rejected. Log the decision and the user's exact comments. Never start the next stage without approval.
 5. **Point to the kit's own path.** When a prompt asks for the kit location, use this skill's directory.
