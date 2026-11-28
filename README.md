@@ -34,7 +34,13 @@ The kit questions every idea hard before it plans anything, using Matt Pocock's 
 claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-For Codex, Gemini CLI and other agents, run `npx skills@latest add mattpocock/skills` and pick `grill-me` and `grilling`, plus `grill-with-docs` for design work.
+For Codex, install them globally into `~/.agents/skills`, the same folder the starter-kit skill uses:
+
+```bash
+npx skills@latest add mattpocock/skills -g -a codex -s grill-me grilling grill-with-docs -y
+```
+
+For Gemini CLI or another agent, swap `codex` for that agent's name. Don't install them into `~/.claude/skills` as well: the plugin already provides them in Claude Code, and a second copy would load them twice.
 
 Agents invoke the `grilling` skill, because `/grill-me` can only be typed by a person. You can start the same interview yourself at any time by typing `/grill-me`.
 

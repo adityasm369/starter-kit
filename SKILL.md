@@ -28,7 +28,7 @@ The kit's files sit next to this one. Read only the file the current step needs.
 
 - **Matt Pocock's grilling skills:** `grill-me` and `grilling` from https://github.com/mattpocock/skills (MIT). The kit uses them to question an idea, its requirements and its design before the gates that depend on them. `/grill-me` can only be typed by a person, so the agent invokes the `grilling` skill it hands off to. `grill-with-docs` is optional, for design work.
   - Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`
-  - Codex, Gemini CLI and other agents: `npx skills@latest add mattpocock/skills`, then pick `grill-me` and `grilling`.
+  - Codex (global, into `~/.agents/skills`): `npx skills@latest add mattpocock/skills -g -a codex -s grill-me grilling grill-with-docs -y`. For Gemini CLI or another agent, swap `codex` for its name.
 - **Check before step 2.** If the `grilling` skill is not available, tell the user it is required, show the install command for their tool, and wait. Continue without it only if the user says so, using the same method by hand: rounds of numbered questions, each with your recommended answer, until nothing is left open.
 
 ## How to run it
