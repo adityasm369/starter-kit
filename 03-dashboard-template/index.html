@@ -1,0 +1,503 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dl{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dl h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.dl h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.dl .lede{margin:var(--cds-gap-xs) 0 0;max-width:68ch;color:var(--color-fg-muted)}
+.dl .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.dl .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.dl .tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-xs);min-width:0}
+.dl .tile .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.dl .tile .l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dl .tile.alert{border-color:var(--color-bad)}
+.dl .tile.alert .v{color:var(--color-bad)}
+.dl .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-xl)}
+.dl section{min-width:0}
+.dl .chart{position:relative;min-height:220px}
+.dl .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dl .legend span{display:inline-flex;align-items:center;gap:6px}
+.dl .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.dl .s-todo{background:var(--cds-chart-muted)}
+.dl .s-retry{background:var(--color-warn)}.dl .s-nhr{background:var(--color-bad)}.dl .s-done{background:var(--color-ok)}
+.dl .line-ideal{border-top:2px dashed var(--cds-chart-reference);width:16px;height:0;border-radius:0}
+.dl .line-actual{height:3px;width:16px}
+.dl .tablewrap{overflow-x:auto}
+.dl table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.dl th,.dl td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.dl th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.dl td.n,.dl th.n{text-align:right}
+.dl .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);white-space:nowrap}
+.dl .pill.bad{border-color:var(--color-bad);color:var(--color-bad)}
+.dl .pill.warn{border-color:var(--color-warn);color:var(--color-warn)}
+.dl .pill.ok{border-color:var(--color-ok);color:var(--color-ok)}
+.dl .empty{padding:var(--cds-pad-md) 0;color:var(--color-fg-muted)}
+.dl .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--cds-gap-sm)}
+.dl .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.dl svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.dl .failed{color:var(--color-bad)}
+.dl .rm-strip{display:flex;gap:3px;margin:var(--cds-gap-sm) 0 var(--cds-gap-xs)}
+.dl .rm-strip i{flex:1;height:12px;border-radius:2px;background:var(--cds-chart-muted)}
+.dl .rm-strip i.cur{outline:2px solid var(--color-fg);outline-offset:2px}
+.dl .rm-prog{display:inline-block;width:56px;height:6px;border-radius:3px;background:var(--cds-chart-muted);vertical-align:middle;margin-right:6px;overflow:hidden}
+.dl .rm-prog b{display:block;height:100%;background:var(--color-ok)}
+.dl tr.cur td{font-weight:var(--cds-font-weight-medium)}
+.dl .rm-now{margin:0;max-width:72ch}
+</style>
+<div class="dl">
+  <header id="top">
+    <h1>{{PROJECT_NAME}} delivery</h1>
+    <p class="lede"><span data-draw="done" data-source="summary" data-field="Done items" data-row="0">—</span> of <span data-draw="items" data-source="summary" data-field="Work items" data-row="0">—</span> work items are done, with <span data-draw="pdone" data-source="summary" data-field="Points done" data-row="0">—</span> of <span data-draw="ptotal" data-source="summary" data-field="Points total" data-row="0">—</span> points burned. <span data-draw="wait" data-source="summary" data-field="Waiting for you" data-row="0">—</span> items are waiting for your approval and <span data-draw="rev" data-source="summary" data-field="In review" data-row="0">—</span> are with an evaluator.</p>
+  </header>
+
+  <div class="tiles" id="tiles">
+    <div class="tile" id="tile-wait"><span class="v" data-draw="t-wait" data-source="summary" data-field="Waiting for you" data-row="0" data-fetchpriority="high">—</span><span class="l">Waiting for your approval</span></div>
+    <div class="tile" id="tile-review"><span class="v" data-draw="t-rev" data-source="summary" data-field="In review" data-row="0">—</span><span class="l">With an evaluator</span></div>
+    <div class="tile" id="tile-points"><span class="v" data-draw="t-pdone" data-source="summary" data-field="Points done" data-row="0">—</span><span class="l">Points done, all sprints</span></div>
+    <div class="tile" id="tile-defects"><span class="v" data-draw="t-def" data-source="summary" data-field="Open serious defects" data-row="0">—</span><span class="l">Critical or Major defects not yet verified</span></div>
+  </div>
+
+  <section id="roadmap">
+    <h2>Road to done</h2>
+    <p class="rm-now" data-draw="rm-now" data-source="roadmapNow" data-row="0">—</p>
+    <div class="rm-strip" data-draw="rm-strip" data-source="roadmap" role="img" aria-label="One block per roadmap step, coloured by whether it is on track"></div>
+    <div class="legend"><span><i class="s-done"></i>Done</span><span><i data-c="0"></i>On track</span><span><i class="s-retry"></i>Start now</span><span><i class="s-nhr"></i>Late</span><span><i class="s-todo"></i>Upcoming</span></div>
+    <p class="muted" data-draw="rm-you" data-source="roadmapNow" data-row="0">—</p>
+    <div class="tablewrap"><table data-source="roadmap" data-row-key="Step">
+      <thead><tr><th data-field="Step" class="n">Step</th><th data-field="Milestone">Milestone</th><th data-field="Who acts">Who acts</th><th data-field="Start">Dates</th><th data-field="Items done">Progress</th><th data-field="Status">Status</th><th data-field="On track?">On track?</th></tr></thead>
+      <tbody data-draw="rm-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="approvals">
+    <h2>Needs your approval</h2>
+    <p class="muted">Items move here after their third failed evaluation, or after passing a step that needs your sign-off. Set Approved by owner in the sheet to release them.</p>
+    <p class="failed" id="cap-warn" hidden>Retry cap broken: a row below has Retries used outside 0, 1 or 2. Agents write through the API, which skips the sheet's limit. Correct the row in the sheet and log a defect.</p>
+    <p class="empty" id="appr-empty" hidden>Nothing is waiting for you right now.</p>
+    <div class="tablewrap"><table data-source="backlog" data-row-key="ID">
+      <thead><tr><th data-field="ID">ID</th><th data-field="Title">Item</th><th data-field="Owner">Owner</th><th data-field="Retries used" class="n">Retries used</th><th data-field="Notes">Notes</th></tr></thead>
+      <tbody data-draw="appr-rows"></tbody>
+    </table></div>
+    <h2 style="margin-top:var(--cds-gap-lg)">Approval gates ahead</h2>
+    <div class="tablewrap"><table data-source="backlog" data-row-key="ID">
+      <thead><tr><th data-field="ID">ID</th><th data-field="Title">Item</th><th data-field="Owner">Owner</th><th data-field="Sprint">Sprint</th><th data-field="Status">Status</th></tr></thead>
+      <tbody data-draw="gate-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="decisions">
+    <h2>Decisions log</h2>
+    <p class="muted">Your gate decisions and comments, newest first. Changes you request go back to the team as new backlog items.</p>
+    <p class="empty" id="log-empty" hidden>No decisions recorded yet.</p>
+    <div class="tablewrap"><table data-source="approvals" data-row-key="ID">
+      <thead><tr><th data-field="Date">Date</th><th data-field="Gate or item">Gate or item</th><th data-field="Decision">Decision</th><th data-field="Comments">Comments</th><th data-field="Follow-up items">Follow-ups</th></tr></thead>
+      <tbody data-draw="log-rows"></tbody>
+    </table></div>
+  </section>
+
+  <div class="grid2">
+    <section id="burndown">
+      <div class="row"><h2>Sprint burndown</h2>
+        <select class="dash-select" id="sprint-pick" aria-label="Sprint" data-draw="sprint-pick" data-source="sprints"></select></div>
+      <p class="muted" data-draw="bd-caption">—</p>
+      <div class="chart" data-draw="bd-chart" data-source="burndown sprints"></div>
+      <div class="legend"><span><i class="line-ideal"></i>Ideal remaining</span><span><i class="line-actual" data-c="0"></i>Actual remaining</span></div>
+    </section>
+    <section id="phases">
+      <h2>Work items by phase and status</h2>
+      <p class="muted">Work items are the rows that carry points: tasks, and stories that have no tasks. Later phases stay at epic level until their gate is approved.</p>
+      <div class="chart" data-draw="phase-chart" data-source="byPhase"></div>
+      <div class="legend"><span><i class="s-todo"></i>To Do</span><span><i data-c="0"></i>In Progress</span><span><i data-c="1"></i>In Review</span><span><i class="s-retry"></i>Retry</span><span><i class="s-nhr"></i>Needs Human Review</span><span><i data-c="3"></i>Blocked</span><span><i class="s-done"></i>Done</span></div>
+    </section>
+  </div>
+
+  <section id="agents">
+    <h2>Progress by agent</h2>
+    <div class="tablewrap"><table data-source="byAgent" data-row-key="Owner">
+      <thead><tr><th data-field="Owner">Agent</th><th data-field="Items" class="n">Work items</th><th data-field="Done" class="n">Done</th><th data-field="In review" class="n">In review</th><th data-field="Retry" class="n">Retry</th><th data-field="Waiting for you" class="n">Waiting for you</th><th data-field="Open points" class="n">Open points</th></tr></thead>
+      <tbody data-draw="agent-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="defects">
+    <h2>Defects</h2>
+    <div class="tablewrap"><table data-source="defectsBySeverity" data-row-key="Severity">
+      <thead><tr><th data-field="Severity">Severity</th><th data-field="Not verified" class="n">Not yet verified</th><th data-field="Total" class="n">Total logged</th></tr></thead>
+      <tbody data-draw="sev-rows"></tbody>
+    </table></div>
+    <h2 style="margin-top:var(--cds-gap-lg)">Defects not yet verified</h2>
+    <p class="empty" id="def-empty" hidden>No defects are waiting on a fix or a check.</p>
+    <div class="tablewrap"><table data-source="defects" data-row-key="ID">
+      <thead><tr><th data-field="ID">ID</th><th data-field="Title">Defect</th><th data-field="Severity">Severity</th><th data-field="Status">Status</th><th data-field="Owner">Owner</th><th data-field="Linked item">Linked</th></tr></thead>
+      <tbody data-draw="def-rows"></tbody>
+    </table></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const loaderFor = (numeric) => ({
+    description: 'Turns the sheet range into rows: the first row names the columns, blank cells become empty, number columns become numbers.',
+    fn: ({answer}) => {
+      const a = answer && answer.content && answer.content.values ? answer.content : answer;
+      if (a && a.error) throw new Error(a.error.message || String(a.error));
+      const v = (a && a.values) || [];
+      if (!v.length) return {columns: [], rows: []};
+      const cols = v[0];
+      const nums = new Set(numeric);
+      const rows = v.slice(1).filter(r => r.some(x => x !== '' && x != null)).map(r => {
+        const o = {};
+        cols.forEach((c, i) => {
+          let x = r[i];
+          if (x === undefined || x === '') x = null;
+          if (x !== null && nums.has(c)) { const n = Number(String(x).replace(/,/g, '')); x = Number.isFinite(n) ? n : null; }
+          o[c] = x;
+        });
+        return o;
+      });
+      return {columns: cols, rows};
+    }
+  });
+  dash.loader('backlog', loaderFor(['Points', 'Retries used']));
+  dash.loader('defects', loaderFor([]));
+  dash.loader('sprints', loaderFor(['Committed points', 'Done points', 'Remaining points']));
+  dash.loader('roadmap', loaderFor(['Step', 'Items done', 'Items total']));
+  dash.loader('burndown', loaderFor(['Ideal remaining', 'Actual remaining']));
+  dash.loader('approvals', loaderFor([]));
+})();
+
+dash.calc('roadmapNow', {
+  inputs: ['roadmap'],
+  title: 'Where the roadmap stands',
+  description: 'The current step is the first step that is not Done. Your next step is the first not-Done step whose Who acts column starts with You. Late counts steps the sheet marks Late.',
+  fn: (roadmap) => {
+    const open = roadmap.filter(r => r.Status !== 'Done');
+    const cur = open[0] || null;
+    const mine = open.find(r => String(r['Who acts'] || '').startsWith('You')) || null;
+    return [{
+      'Steps total': roadmap.length,
+      'Steps done': roadmap.length - open.length,
+      'Late steps': roadmap.filter(r => r['On track?'] === 'Late').length,
+      'Current step': cur ? cur.Step : null,
+      'Current milestone': cur ? cur.Milestone : null,
+      'Current items done': cur ? cur['Items done'] : null,
+      'Current items total': cur ? cur['Items total'] : null,
+      'Current signal': cur ? cur['On track?'] : null,
+      'Your next milestone': mine ? mine.Milestone : null,
+      'Your next start': mine ? mine.Start : null
+    }];
+  }
+});
+
+dash.calc('summary', {
+  inputs: ['backlog', 'defects'],
+  title: 'Delivery summary',
+  description: 'Work items are rows with points (tasks, and stories without tasks). Waiting for you counts every row at Needs Human Review. A defect is not yet verified until its status is Verified, Closed or Won\'t Fix.',
+  fn: (backlog, defects) => {
+    const leaf = backlog.filter(r => r.Points != null);
+    const done = leaf.filter(r => r.Status === 'Done');
+    const pts = rs => rs.reduce((s, r) => s + (r.Points || 0), 0);
+    const settled = new Set(['Verified', 'Closed', "Won't Fix"]);
+    const open = defects.filter(d => !settled.has(d.Status));
+    return [{
+      'Work items': leaf.length,
+      'Done items': done.length,
+      'Points total': pts(leaf),
+      'Points done': pts(done),
+      'Waiting for you': backlog.filter(r => r.Status === 'Needs Human Review').length,
+      'In review': backlog.filter(r => r.Status === 'In Review').length,
+      'Open serious defects': open.filter(d => d.Severity === 'Critical' || d.Severity === 'Major').length
+    }];
+  }
+});
+
+dash.calc('byPhase', {
+  inputs: ['backlog'],
+  title: 'Work items by phase and status',
+  description: 'Count of work items (rows with points) in each phase, split by status. Phases appear in the order the Backlog first lists them.',
+  fn: (backlog) => {
+    const phases = [...new Set(backlog.filter(r => r.Points != null && r.Phase).map(r => r.Phase))];
+    const statuses = ['To Do', 'In Progress', 'In Review', 'Retry', 'Needs Human Review', 'Blocked', 'Done'];
+    return phases.map(p => {
+      const row = {Phase: p};
+      statuses.forEach(s => { row[s] = backlog.filter(r => r.Points != null && r.Phase === p && r.Status === s).length; });
+      return row;
+    });
+  }
+});
+
+dash.calc('byAgent', {
+  inputs: ['backlog'],
+  title: 'Progress by agent',
+  description: 'Work items (rows with points) per owning agent, and the points still open. Agents appear in the order the Backlog first lists them.',
+  fn: (backlog) => {
+    const agents = [...new Set(backlog.filter(r => r.Points != null && r.Owner).map(r => r.Owner))];
+    return agents.map(a => {
+      const mine = backlog.filter(r => r.Owner === a && r.Points != null);
+      const c = s => mine.filter(r => r.Status === s).length;
+      return {Owner: a, Items: mine.length, Done: c('Done'), 'In review': c('In Review'), Retry: c('Retry'), 'Waiting for you': c('Needs Human Review'),
+        'Open points': mine.filter(r => r.Status !== 'Done').reduce((s, r) => s + r.Points, 0)};
+    });
+  }
+});
+
+dash.calc('defectsBySeverity', {
+  inputs: ['defects'],
+  title: 'Defects by severity',
+  description: 'Defects logged per severity, and how many are not yet Verified, Closed or Won\'t Fix.',
+  fn: (defects) => {
+    const settled = new Set(['Verified', 'Closed', "Won't Fix"]);
+    return ['Critical', 'Major', 'Minor', 'Trivial'].map(s => {
+      const all = defects.filter(d => d.Severity === s);
+      return {Severity: s, 'Not verified': all.filter(d => !settled.has(d.Status)).length, Total: all.length};
+    });
+  }
+});
+
+window.dlSprint = null;
+window.dlFmt = { day: d3.utcFormat('%-d %b %Y'), parse: d3.utcParse('%Y-%m-%d') };
+window.dlCurrentSprint = (sprints) => {
+  const today = new Date(); const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const p = s => window.dlFmt.parse(s);
+  const cur = sprints.find(s => p(s.Start) <= t && t <= p(s.End));
+  if (cur) return cur.Sprint;
+  const next = sprints.find(s => p(s.Start) > t);
+  return next ? next.Sprint : (sprints.length ? sprints[sprints.length - 1].Sprint : null);
+};
+
+function dlNum(id, field, fmt) {
+  dash.draw(id, el => {
+    const s = dash.data('summary');
+    if (s.status !== 'ok' || !s.data || !s.data.length) { el.textContent = '—'; return; }
+    const v = s.data[0][field];
+    el.textContent = fmt ? fmt(v) : String(v);
+  });
+}
+dlNum('done', 'Done items'); dlNum('items', 'Work items'); dlNum('pdone', 'Points done'); dlNum('ptotal', 'Points total');
+dlNum('wait', 'Waiting for you'); dlNum('rev', 'In review');
+dlNum('t-wait', 'Waiting for you'); dlNum('t-rev', 'In review'); dlNum('t-def', 'Open serious defects');
+dash.draw('t-pdone', el => {
+  const s = dash.data('summary');
+  if (s.status !== 'ok' || !s.data || !s.data.length) { el.textContent = '—'; return; }
+  el.textContent = s.data[0]['Points done'] + ' / ' + s.data[0]['Points total'];
+});
+dash.onData(() => {
+  document.querySelectorAll('.dl .legend i[data-c]').forEach(i => { i.style.background = dash.colors[+i.dataset.c] || dash.colors[2]; });
+  const s = dash.data('summary');
+  const ok = s.status === 'ok' && s.data && s.data.length;
+  document.querySelectorAll('#tile-wait').forEach(el => el.classList.toggle('alert', !!(ok && s.data[0]['Waiting for you'] > 0)));
+  document.querySelectorAll('#tile-defects').forEach(el => el.classList.toggle('alert', !!(ok && s.data[0]['Open serious defects'] > 0)));
+  const b = dash.data('backlog');
+  const waiting = b.status === 'ok' ? b.data.filter(dlNeedsOwner).length : -1;
+  const capBroken = b.status === 'ok' ? b.data.filter(dlCapBroken).length : 0;
+  document.querySelectorAll('#cap-warn').forEach(el => { el.hidden = capBroken === 0; });
+  document.querySelectorAll('#appr-empty').forEach(el => { el.hidden = waiting !== 0; });
+  const d = dash.data('defects');
+  const settled = new Set(['Verified', 'Closed', "Won't Fix"]);
+  const openD = d.status === 'ok' ? d.data.filter(x => !settled.has(x.Status)).length : -1;
+  document.querySelectorAll('#def-empty').forEach(el => { el.hidden = openD !== 0; });
+  const ap = dash.data('approvals');
+  document.querySelectorAll('#log-empty').forEach(el => { el.hidden = !(ap.status === 'ok' && ap.data.length === 0); });
+});
+
+function dlRows(el, rows, cols, failed) {
+  el.replaceChildren();
+  if (failed) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length; td.className = 'failed'; td.textContent = 'This table could not load from the tracker sheet.'; tr.append(td); el.append(tr); return; }
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    cols.forEach(c => {
+      const td = document.createElement('td');
+      const v = r[c.f];
+      if (c.n) td.className = 'n';
+      if (c.pill) { const sp = document.createElement('span'); sp.className = 'pill ' + (c.pill(v) || ''); sp.textContent = v == null ? '' : String(v); td.append(sp); }
+      else td.textContent = v == null ? '' : String(v);
+      tr.append(td);
+    });
+    el.append(tr);
+  });
+}
+function dlCapBroken(r) { const n = r['Retries used']; return n != null && (n < 0 || n > 2 || !Number.isInteger(n)); }
+function dlNeedsOwner(r) { return r.Status === 'Needs Human Review' || dlCapBroken(r); }
+const dlStatusPill = v => v === 'Needs Human Review' ? 'bad' : v === 'Retry' ? 'warn' : v === 'Done' ? 'ok' : '';
+const dlSevPill = v => (v === 'Critical' || v === 'Major') ? 'bad' : v === 'Minor' ? 'warn' : '';
+
+const dlSignalPill = v => v === 'Late' ? 'bad' : v === 'Start now' ? 'warn' : v === 'Done' ? 'ok' : '';
+function dlRoadmapNow() {
+  const s = dash.data('roadmapNow');
+  return s.status === 'ok' && s.data && s.data.length ? s.data[0] : null;
+}
+dash.draw('rm-now', el => {
+  const r = dash.data('roadmap');
+  if (r.status === 'error') { el.className = 'rm-now failed'; el.textContent = 'The roadmap could not load from the tracker sheet.'; return; }
+  el.className = 'rm-now';
+  const s = dlRoadmapNow();
+  if (!s) { el.textContent = '—'; return; }
+  if (s['Current step'] == null) { el.textContent = 'All ' + s['Steps total'] + ' steps are done.'; return; }
+  el.textContent = s['Steps done'] + ' of ' + s['Steps total'] + ' steps done. Now on step ' + s['Current step'] + ', ' + s['Current milestone'] + ': ' +
+    s['Current items done'] + ' of ' + s['Current items total'] + ' items done, ' + String(s['Current signal']).toLowerCase() + '. ' +
+    (s['Late steps'] ? s['Late steps'] + (s['Late steps'] === 1 ? ' step is' : ' steps are') + ' late.' : 'Nothing is late.');
+});
+dash.draw('rm-you', el => {
+  const s = dlRoadmapNow();
+  if (!s) { el.textContent = ''; return; }
+  el.textContent = s['Your next milestone'] ? 'Your next step: ' + s['Your next milestone'] + ', starting ' + s['Your next start'] + '.' : 'Nothing is waiting on you.';
+});
+dash.draw('rm-strip', el => {
+  el.replaceChildren();
+  const r = dash.data('roadmap');
+  if (r.status !== 'ok') return;
+  const s = dlRoadmapNow();
+  const cls = {'Done': 's-done', 'Late': 's-nhr', 'Start now': 's-retry', 'Upcoming': 's-todo'};
+  r.data.forEach(row => {
+    const i = document.createElement('i');
+    const sig = row['On track?'];
+    if (cls[sig]) i.className = cls[sig]; else i.style.background = dash.colors[0];
+    if (s && row.Step === s['Current step']) i.classList.add('cur');
+    i.title = 'Step ' + row.Step + ': ' + row.Milestone + ' (' + sig + ')';
+    el.append(i);
+  });
+});
+dash.draw('rm-rows', el => {
+  el.replaceChildren();
+  const r = dash.data('roadmap');
+  if (r.status !== 'ok') { dlRows(el, [], [{}, {}, {}, {}, {}, {}, {}], r.status === 'error'); return; }
+  const s = dlRoadmapNow();
+  r.data.forEach(row => {
+    const tr = document.createElement('tr');
+    if (s && row.Step === s['Current step']) tr.className = 'cur';
+    const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; if (txt != null) c.textContent = txt; tr.append(c); return c; };
+    td(String(row.Step), 'n');
+    td(row.Milestone);
+    td(row['Who acts']);
+    td(row.Start === row.End ? row.Start : row.Start + ' to ' + row.End);
+    const pc = td(null);
+    const bar = document.createElement('span'); bar.className = 'rm-prog';
+    const fill = document.createElement('b');
+    const tot = row['Items total'] || 0, dn = row['Items done'] || 0;
+    fill.style.width = (tot ? Math.round(100 * dn / tot) : 0) + '%';
+    bar.append(fill); pc.append(bar, document.createTextNode(dn + ' of ' + tot));
+    [[row.Status, dlStatusPill(row.Status === 'In progress' ? '' : row.Status)], [row['On track?'], dlSignalPill(row['On track?'])]].forEach(([v, k]) => {
+      const c = td(null); const sp = document.createElement('span'); sp.className = 'pill ' + (k || ''); sp.textContent = v == null ? '' : String(v); c.append(sp);
+    });
+    el.append(tr);
+  });
+});
+
+dash.draw('appr-rows', el => {
+  const b = dash.data('backlog');
+  if (b.status !== 'ok') { dlRows(el, [], [{}], b.status === 'error'); return; }
+  dlRows(el, b.data.filter(dlNeedsOwner), [{f: 'ID'}, {f: 'Title'}, {f: 'Owner'}, {f: 'Retries used', n: 1}, {f: 'Notes'}]);
+});
+dash.draw('gate-rows', el => {
+  const b = dash.data('backlog');
+  if (b.status !== 'ok') { dlRows(el, [], [{}], b.status === 'error'); return; }
+  dlRows(el, b.data.filter(r => r['Needs approval'] === 'Yes' && r.Status !== 'Done' && r.Status !== 'Needs Human Review'),
+    [{f: 'ID'}, {f: 'Title'}, {f: 'Owner'}, {f: 'Sprint'}, {f: 'Status', pill: dlStatusPill}]);
+});
+const dlDecisionPill = v => v === 'Rejected' ? 'bad' : v === 'Changes requested' ? 'warn' : (v === 'Approved' || v === 'Approved with comments') ? 'ok' : '';
+dash.draw('log-rows', el => {
+  const a = dash.data('approvals');
+  if (a.status !== 'ok') { dlRows(el, [], [{}], a.status === 'error'); return; }
+  const rows = a.data.slice().reverse().sort((x, y) => String(y.Date || '').localeCompare(String(x.Date || ''))).slice(0, 12);
+  dlRows(el, rows, [{f: 'Date'}, {f: 'Gate or item'}, {f: 'Decision', pill: dlDecisionPill}, {f: 'Comments'}, {f: 'Follow-up items'}]);
+});
+dash.draw('agent-rows', el => {
+  const a = dash.data('byAgent');
+  if (a.status !== 'ok' || !a.data) { dlRows(el, [], [{}], a.status === 'error'); return; }
+  dlRows(el, a.data, [{f: 'Owner'}, {f: 'Items', n: 1}, {f: 'Done', n: 1}, {f: 'In review', n: 1}, {f: 'Retry', n: 1}, {f: 'Waiting for you', n: 1}, {f: 'Open points', n: 1}]);
+});
+dash.draw('sev-rows', el => {
+  const a = dash.data('defectsBySeverity');
+  if (a.status !== 'ok' || !a.data) { dlRows(el, [], [{}], a.status === 'error'); return; }
+  dlRows(el, a.data, [{f: 'Severity', pill: dlSevPill}, {f: 'Not verified', n: 1}, {f: 'Total', n: 1}]);
+});
+dash.draw('def-rows', el => {
+  const d = dash.data('defects');
+  if (d.status !== 'ok') { dlRows(el, [], [{}], d.status === 'error'); return; }
+  const settled = new Set(['Verified', 'Closed', "Won't Fix"]);
+  dlRows(el, d.data.filter(x => !settled.has(x.Status)), [{f: 'ID'}, {f: 'Title'}, {f: 'Severity', pill: dlSevPill}, {f: 'Status'}, {f: 'Owner'}, {f: 'Linked item'}]);
+});
+
+dash.draw('sprint-pick', sel => {
+  const s = dash.data('sprints');
+  const list = s.status === 'ok' ? s.data : [];
+  if (!window.dlSprint && list.length) window.dlSprint = window.dlCurrentSprint(list);
+  sel.replaceChildren(...list.map(r => new Option(r.Sprint + ' · ' + r.Phase, r.Sprint)));
+  if (window.dlSprint) sel.value = window.dlSprint;
+  sel.onchange = () => { window.dlSprint = sel.value; dash.draw('bd-chart'); dash.draw('bd-caption'); };
+});
+
+dash.draw('bd-caption', el => {
+  const s = dash.data('sprints');
+  if (s.status !== 'ok' || !s.data.length) { el.textContent = s.status === 'error' ? 'Sprints could not load from the tracker sheet.' : '—'; return; }
+  const id = window.dlSprint || window.dlCurrentSprint(s.data);
+  const r = s.data.find(x => x.Sprint === id); if (!r) { el.textContent = '—'; return; }
+  el.replaceChildren();
+  const f = window.dlFmt;
+  const mk = (field, text) => { const b = document.createElement('b'); b.dataset.source = 'sprints'; b.dataset.field = field; b.dataset.where = 'Sprint=' + id; b.textContent = text; return b; };
+  el.append(document.createTextNode(f.day(f.parse(r.Start)) + ' to ' + f.day(f.parse(r.End)) + '. '),
+    mk('Committed points', String(r['Committed points'])), document.createTextNode(' points committed, '),
+    mk('Remaining points', String(r['Remaining points'])), document.createTextNode(' remaining. Goal: ' + (r.Goal || '') + '.'));
+});
+
+dash.draw('bd-chart', {
+  mount: (el) => { el.replaceChildren(); const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip); return {tip}; },
+  update: (el, made) => {
+    el.querySelectorAll('svg, .empty').forEach(n => n.remove());
+    const b = dash.data('burndown'), s = dash.data('sprints');
+    if (b.status !== 'ok' || s.status !== 'ok') {
+      if (b.status === 'error' || s.status === 'error') { const p = document.createElement('p'); p.className = 'empty failed'; p.textContent = 'The burndown could not load from the tracker sheet.'; el.append(p); }
+      return;
+    }
+    const id = window.dlSprint || window.dlCurrentSprint(s.data);
+    const f = window.dlFmt;
+    const pts = b.data.filter(r => r.Sprint === id).map(r => ({d: f.parse(r.Date), ideal: r['Ideal remaining'], actual: r['Actual remaining']}));
+    if (!pts.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No burndown rows for this sprint yet.'; el.append(p); return; }
+    const W = Math.max(280, el.clientWidth), H = 220, m = {t: 10, r: 32, b: 28, l: 38};
+    const x = d3.scaleUtc().domain(d3.extent(pts, p => p.d)).range([m.l, W - m.r]);
+    const ymax = d3.max(pts, p => Math.max(p.ideal || 0, p.actual || 0)) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Burndown for sprint ' + id + ': ideal and actual remaining points by day');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(pts.length, Math.floor(W / 80))).tickFormat(d3.utcFormat('%-d %b'))).call(g => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r))).call(g => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    const line = k => d3.line().defined(p => p[k] != null).x(p => x(p.d)).y(p => y(p[k]));
+    svg.append('path').datum(pts).attr('d', line('ideal')).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2).style('stroke-dasharray', '5 4');
+    const act = pts.filter(p => p.actual != null);
+    svg.append('path').datum(pts).attr('d', line('actual')).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.5);
+    svg.selectAll('circle.a').data(act).join('circle').attr('class', 'a').attr('cx', p => x(p.d)).attr('cy', p => y(p.actual)).attr('r', 3).style('fill', dash.colors[0]);
+    const tip = made.tip;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', ev => {
+        const [mx] = d3.pointer(ev); const d = x.invert(mx);
+        const p = pts.reduce((a, c) => Math.abs(c.d - d) < Math.abs(a.d - d) ? c : a);
+        tip.hidden = false;
+        tip.textContent = f.day(p.d) + ' · ideal ' + p.ideal + (p.actual != null ? ' · actual ' + p.actual : ' · not reached yet');
+        const left = Math.min(x(p.d) + 8, W - 190); tip.style.left = left + 'px'; tip.style.top = (y(p.actual != null ? p.actual : p.ideal) - 30) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+    if (!act.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'The actual line starts once the sprint begins.'; el.append(p); }
+  }
+});
+
+dash.draw('phase-chart', el => {
+  el.replaceChildren();
+  const a = dash.data('byPhase');
+  if (a.status !== 'ok' || !a.data) { if (a.status === 'error') { const p = document.createElement('p'); p.className = 'empty failed'; p.textContent = 'This chart could not load from the tracker sheet.'; el.append(p); } return; }
+  const statuses = ['To Do', 'In Progress', 'In Review', 'Retry', 'Needs Human Review', 'Blocked', 'Done'];
+  const col = {'To Do': 'var(--cds-chart-muted)', 'In Progress': dash.colors[0], 'In Review': dash.colors[1], 'Retry': 'var(--color-warn)', 'Needs Human Review': 'var(--color-bad)', 'Blocked': dash.colors[3] || dash.colors[2], 'Done': 'var(--color-ok)'};
+  const W = Math.max(280, el.clientWidth), rowH = 34, m = {t: 6, r: 36, b: 6, l: 70}, H = m.t + m.b + rowH * a.data.length;
+  const stack = d3.stack().keys(statuses)(a.data);
+  const x = d3.scaleLinear().domain([0, d3.max(a.data, r => d3.sum(statuses, s => r[s])) || 1]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(a.data.map(r => r.Phase)).range([m.t, H - m.b]).padding(0.28);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Work items per phase, stacked by status');
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+  svg.selectAll('g.s').data(stack).join('g').attr('class', 's').style('fill', s => col[s.key])
+    .selectAll('rect').data(s => s.map(d => Object.assign(d, {key: s.key}))).join('rect')
+    .attr('x', d => x(d[0])).attr('width', d => Math.max(0, x(d[1]) - x(d[0]))).attr('y', d => y(d.data.Phase)).attr('height', y.bandwidth())
+    .on('pointermove', (ev, d) => { tip.hidden = false; tip.textContent = d.data.Phase + ' · ' + d.key + ': ' + (d[1] - d[0]); const [px, py] = d3.pointer(ev, el); tip.style.left = Math.min(px + 10, W - 170) + 'px'; tip.style.top = (py - 30) + 'px'; })
+    .on('pointerleave', () => { tip.hidden = true; });
+  svg.selectAll('text.lab').data(a.data).join('text').attr('class', 'lab').attr('x', m.l - 8).attr('y', r => y(r.Phase) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(r => r.Phase);
+  svg.selectAll('text.tot').data(a.data).join('text').attr('class', 'tot').attr('x', r => x(d3.sum(statuses, s => r[s])) + 6).attr('y', r => y(r.Phase) + y.bandwidth() / 2).attr('dy', '0.35em').text(r => d3.sum(statuses, s => r[s]));
+});
+</script>

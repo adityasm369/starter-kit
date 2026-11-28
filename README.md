@@ -1,0 +1,75 @@
+# Project kit: from idea to a paying product with an AI Agile team
+
+A reusable starting point for new projects, built from the Personal TODO Tracker project. It gives every idea the same path: a feasibility and go-to-market study, then delivery by a multi-agent team in sprints, with your approval at every vital stage, a live dashboard, and a standard README.
+
+## What's in the kit
+
+| File | Use it for |
+|---|---|
+| `01-feasibility-gtm-meta-prompt.md` | Deciding whether an idea is worth building: market, competition, technical, resource and budget feasibility, go-to-market, pricing, and a Go or No-go verdict. 4 gates. |
+| `02-ai-agile-delivery-meta-prompt.md` | Building it: requirements, roadmap, design, decomposition into stories and tasks with dependencies, sprints, validation, deployment, subscription and launch offers. 10 gates. |
+| `03-dashboard-template/` | The live dashboard: `index.html`, `prepare_dashboard.py`, and `SETUP.md`. |
+| `04-project-README-template.md` | The README every project starts with: status, links, scope, gates, team, structure, artifacts. |
+| `05-tracker-schema.md` | The tracker sheet: every tab, column, allowed value, formula and rule. The prompts and dashboard both depend on it. |
+
+## Start a new project
+
+1. **Study.** Open a new Claude session. Paste `01-feasibility-gtm-meta-prompt.md` with your idea filled in. Approve or send back each of its 4 gates. Stop here if the verdict is No-go. That is the kit working, not failing.
+2. **Folder.** Create the project folder and open Claude Code in it.
+3. **Deliver.** Paste `02-ai-agile-delivery-meta-prompt.md` with the study link and the kit path filled in. Its first stage builds the README, tracker, dashboard and agent files for you, then stops at Gate G0.
+4. **Approve as you go.** At each gate, answer Approved, Approved with comments, Changes requested or Rejected. Your comments are logged in the tracker's Approvals tab and shown on the dashboard.
+5. **Watch the dashboard,** not the chat. It reads the tracker live.
+
+## How the rules fit together
+
+- **Gates:** no stage starts before you approve the previous one. A gate sent back twice triggers a scope conversation.
+- **Two-retry cap:** each task gets one attempt plus at most 2 retries, then waits for you.
+- **Independent evaluation:** the agent that did the work never marks it passed.
+- **Risk tiers:** Low-risk work passes on green automated checks, Medium gets a full evaluator check, and High-risk work (auth, payments, personal data, deployment) also needs your sign-off. Your approvals go where the risk is.
+- **Machine-checked evidence:** a Pass needs proof a machine produced, such as a CI run or test output. The evaluator confirms the tests actually ran, not just that an agent said so.
+- **Defects:** in the tracker's Defects tab until the repository and CI are live, then also as GitHub issues, linked from the tracker.
+- **One source of truth:** the tracker sheet. The dashboard and status messages read from it.
+
+## Choosing the model
+
+Default to **Claude Opus 5.5 at effort `high`**. Opus 5.5 defaults to `medium`, so set `high` explicitly. Then let the complexity check in the first gate of each prompt adjust it.
+
+| Complexity (rated at F0 and G0) | Planning and design | Build | Evaluation and bookkeeping |
+|---|---|---|---|
+| Low or Medium | Opus 5.5, high | Opus 5.5 high; Sonnet 5.5 high for routine, fully specified tasks | QA on Opus 5.5 medium; Scrum Master on Haiku 5.5 or Sonnet 5.5 low |
+| High | Opus 5.5 xhigh; Fable 5.2 high for architecture and go/no-go | Opus 5.5 high or xhigh | QA on Opus 5.5 high for security and release checks |
+| Critical (regulated data, payments, real users at risk) | Fable 5.2 high | Opus 5.5 xhigh; Fable 5.2 high for the riskiest components | QA and Security Reviewer on Opus 5.5 high or Fable 5.2 high |
+
+**Escalation triggers during a project:** move a task to the next model up after it fails its second retry, when it touches security, payments or concurrency, or when an architecture decision is hard to reverse. Move routine work down when it passes first time at the lower tier.
+
+**Fix it in place, don't rely on memory.** The delivery prompt defines each agent as a Claude Code subagent file with its model and effort in the frontmatter. Change the file to change the model.
+
+## What it costs in tokens
+
+API prices per million tokens, from Anthropic's model list cached on 2026-11-03. Check the current prices before a large run.
+
+| Model | Input | Output | Blended rate* |
+|---|---|---|---|
+| Claude Fable 5.2 | $8 | $40 | about $11 |
+| Claude Opus 5.5 | $4 | $20 | about $5.60 |
+| Claude Sonnet 5.5 | $2 | $10 | about $2.80 |
+| Claude Haiku 5.5 | $0.10 | $0.50 | about $0.14 |
+
+*Blended assumes 90% input and 10% output tokens with no caching. Agent sessions re-read their context every turn, so input dominates, and prompt caching cuts the input cost a lot.
+
+**Fable 5.2 costs about twice Opus 5.5 per token** and tends to run longer turns, so use it only where the complexity check or a failed retry calls for it. On a Claude subscription there is no per-token bill, but bigger models use up your plan's limits faster. Check your usage page before switching a whole stage up.
+
+Rough starting ranges for planning. These are estimates, not measurements:
+
+| Work | Tokens | Opus 5.5 cost |
+|---|---|---|
+| Feasibility study with web research | 0.5M to 2M | about $3 to $11 |
+| Delivery stages S0 to S4 (setup to sprint plan) | 1M to 3M | about $6 to $17 |
+| One build task, including evaluation | 0.1M to 0.5M | about $0.60 to $3 |
+
+Every gate pack reports tokens used against the estimate, and the Approvals tab keeps the history. After your first project, replace these ranges with your own numbers.
+
+## Keeping the kit honest
+
+- The kit is a starting point. If a rule slows a small project down for no gain, cut it in that project's README and say why.
+- When you improve a prompt during a project, copy the change back into the kit so the next project starts from the better version.
