@@ -75,7 +75,7 @@ Nothing in the next stage starts until its gate is approved. Decisions and comme
 | Scrum Master | Sprints, tracker, retry cap | [Haiku 5.5 or Sonnet 5.5 low] |
 | [Optional agent] | [Area] | [Model] |
 
-Every item is checked by an agent other than its owner, against machine-produced evidence such as CI runs and test output. Each item has a risk tier: Low passes on green automated checks, Medium gets a full evaluator check, High also needs the owner's sign-off. A task gets one attempt plus at most 2 retries, then waits for the owner.
+Every item is checked by an agent other than its owner, against machine-produced evidence such as CI runs and test output. Each item has a risk tier: Low passes on green automated checks, Medium gets a full evaluator check, High also needs the owner's sign-off. A task gets one attempt plus at most 2 retries, then waits for the owner. Ordinary code is built test-first; features whose output comes from an AI model are verified with evals in `evals/`.
 
 ## Project structure
 
@@ -95,6 +95,7 @@ Every item is checked by an agent other than its owner, against machine-produced
     gates/                   one gate pack per gate
   src/                       source code
   tests/                     automated tests
+  evals/                     eval sets and graders for AI features
   tracker/                   link.md, or tracker.xlsx when offline
 ```
 

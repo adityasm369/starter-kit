@@ -27,6 +27,8 @@ A reusable starting point for new projects, built from the Personal TODO Tracker
 - **Independent evaluation:** the agent that did the work never marks it passed.
 - **Risk tiers:** Low-risk work passes on green automated checks, Medium gets a full evaluator check, and High-risk work (auth, payments, personal data, deployment) also needs your sign-off. Your approvals go where the risk is.
 - **Machine-checked evidence:** a Pass needs proof a machine produced, such as a CI run or test output. The evaluator confirms the tests actually ran, not just that an agent said so.
+- **Test first:** for ordinary code, the QA Engineer writes failing acceptance tests before the Software Engineer starts, so the tests check what you asked for, not what an agent happened to build.
+- **Evals for AI features:** any feature whose output comes from a model is verified by an eval set, graders and a pass threshold, rerun on every prompt or model change.
 - **Defects:** in the tracker's Defects tab until the repository and CI are live, then also as GitHub issues, linked from the tracker.
 - **One source of truth:** the tracker sheet. The dashboard and status messages read from it.
 

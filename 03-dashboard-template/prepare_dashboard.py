@@ -17,7 +17,7 @@ link = f"https://docs.google.com/spreadsheets/d/{sheet}/edit"
 out.mkdir(parents=True, exist_ok=True)
 
 DATASETS = {
-    "backlog":   ("Backlog",   "A:V", "Every epic, story, task and gate with its owner, evaluator, status, retries, dependencies, risk tier, evidence and points, read live from the Backlog tab."),
+    "backlog":   ("Backlog",   "A:W", "Every epic, story, task and gate with its owner, evaluator, status, retries, dependencies, risk tier, evidence, verification method and points, read live from the Backlog tab."),
     "defects":   ("Defects",   "A:K", "Logged defects with severity, status and issue link, read live from the Defects tab."),
     "sprints":   ("Sprints",   "A:H", "Sprint dates and the sheet's committed, done and remaining points per sprint."),
     "burndown":  ("Burndown",  "A:D", "Ideal and actual remaining points per day per sprint, as the sheet calculates them."),
