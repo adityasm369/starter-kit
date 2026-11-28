@@ -101,7 +101,7 @@ Each stage lists its outputs. The gate pack is the evidence that the outputs exi
 - Complexity rating (Low, Medium, High, Critical) with the rubric from meta prompt 1, and the model plan per agent with a token estimate per stage.
 - The project folder, README from the template, agent files, and `CLAUDE.md` at the project root from `06-project-CLAUDE-template.md`.
 - The tracker: `05-tracker-template.xlsx` saved as a Google Sheet, time zone set and Rules placeholders filled in. It already holds gate rows G0 to G9; `05-tracker-schema.md` explains every column.
-- The live dashboard from `03-dashboard-template/SETUP.md`, opened once to confirm it loads.
+- The live dashboard from `dashboard-template/SETUP.md`, opened once to confirm it loads.
 
 ### S1. Requirements → Gate G1
 

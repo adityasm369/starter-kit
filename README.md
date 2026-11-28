@@ -8,7 +8,7 @@ A reusable starting point for new projects, built from the Personal TODO Tracker
 |---|---|
 | `01-feasibility-gtm-meta-prompt.md` | Deciding whether an idea is worth building: market, competition, technical, resource and budget feasibility, go-to-market, pricing, and a Go or No-go verdict. 4 gates. |
 | `02-ai-agile-delivery-meta-prompt.md` | Building it: requirements, roadmap, design, decomposition into stories and tasks with dependencies, sprints, validation, deployment, subscription and launch offers. 10 gates. |
-| `03-dashboard-template/` | The live dashboard: `index.html`, `prepare_dashboard.py`, and `SETUP.md`. |
+| `dashboard-template/` | The live dashboard: `index.html`, `prepare_dashboard.py`, and `SETUP.md`. |
 | `04-project-README-template.md` | The README every project starts with: status, links, scope, gates, team, structure, artifacts. |
 | `05-tracker-template.xlsx` | The tracker itself. Save it as a Google Sheet to start a project: tabs, gate rows, dropdowns, colour rules and formulas included. |
 | `05-tracker-schema.md` | The tracker sheet: every tab, column, allowed value, formula and rule. The prompts and dashboard both depend on it. |
